@@ -1,10 +1,11 @@
-// 1. Проверяем, что Bridge загрузился
-if (!window.WebApp) {
+// 1. Проверяем, загружен ли MAX Bridge
+const isMaxEnv = Boolean(window.WebApp);
+if (!isMaxEnv) {
     document.getElementById('status').textContent =
-        'Ошибка: MAX Bridge не загружен. Откройте приложение внутри MAX.';
+        'Режим браузера: MAX Bridge не загружен (используется тестовый initData).';
 }
 
-// 2. Показываем приветствие из initDataUnsafe (только для отображения!)
+// 2. Приветствие из initDataUnsafe (только для отображения)
 const user = window.WebApp?.initDataUnsafe?.user;
 if (user) {
     document.getElementById('user-greeting').textContent =
@@ -21,10 +22,12 @@ document.getElementById('load-doctors').addEventListener('click', async () => {
     listEl.innerHTML = '';
 
     try {
-        // initData — это подписанная строка, её нужно передавать в заголовке
-        const initData = window.WebApp.initData;
+        // В MAX берём настоящий подписанный initData.
+        // В обычном браузере (для локальной отладки) подставляем тестовую строку.
+        const initData = window.WebApp?.initData ||
+            "auth_date=1798021152&user=%7B%22id%22%3A12345%2C%22first_name%22%3A%22%D0%A2%D0%B5%D1%81%D1%82%22%7D&hash=c48ae8a94d3111da64768348572d0316220bb8c9650c7b852f4171957cabec49";
 
-        const response = await fetch('const API_BASE = 'https://invalid-putting-reggae-eat.trycloudflare.com';', {
+        const response = await fetch('https://invalid-putting-reggae-eat.trycloudflare.com/api/proxy/doctors', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
