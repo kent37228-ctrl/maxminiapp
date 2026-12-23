@@ -24,8 +24,7 @@ document.getElementById('load-doctors').addEventListener('click', async () => {
     try {
         // В MAX берём настоящий подписанный initData.
         // В обычном браузере (для локальной отладки) подставляем тестовую строку.
-        const initData = window.WebApp?.initData ||
-            "auth_date=1798021152&user=%7B%22id%22%3A12345%2C%22first_name%22%3A%22%D0%A2%D0%B5%D1%81%D1%82%22%7D&hash=c48ae8a94d3111da64768348572d0316220bb8c9650c7b852f4171957cabec49";
+        const initData = window.WebApp?.initData;
 
         const response = await fetch('https://ba400278351d8e.app.lhr.life/api/proxy/doctors', {
             method: 'POST',
