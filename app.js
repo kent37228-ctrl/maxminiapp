@@ -24,7 +24,7 @@ document.getElementById('load-doctors').addEventListener('click', async () => {
         // initData — это подписанная строка, её нужно передавать в заголовке
         const initData = window.WebApp.initData;
 
-        const response = await fetch('https://ваш-прокси.домен/api/proxy/doctors', {
+        const response = await fetch('const API_BASE = 'https://invalid-putting-reggae-eat.trycloudflare.com';', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
