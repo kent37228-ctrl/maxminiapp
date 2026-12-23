@@ -26,7 +26,7 @@ document.getElementById('load-doctors').addEventListener('click', async () => {
         // В обычном браузере (для локальной отладки) подставляем тестовую строку.
         const initData = window.WebApp?.initData;
 
-        const response = await fetch('https://ba400278351d8e.app.lhr.life/api/proxy/doctors', {
+        const response = await fetch('https://uqnro-87-255-228-29.free.pinggy.net/api/proxy/doctors', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
